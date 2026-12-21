@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ওইউ সোশ্যাল অ্যান্ড কমিউনিটি</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; background: #f4f6f9; color: #1f2937; }
+    .app { max-width: 480px; margin: 0 auto; background: #fff; min-height: 100vh; padding: 16px; }
+    h1 { font-size: 20px; margin: 0 0 12px; color: #0284c7; }
+    .box { border: 1px solid #e5e7eb; border-radius: 10px; padding: 12px; margin-bottom: 12px; }
+    input { width: 100%; box-sizing: border-box; padding: 10px; margin-bottom: 8px; border: 1px solid #cbd5e1; border-radius: 8px; }
+    button { background: #0284c7; color: #fff; border: 0; padding: 10px 14px; border-radius: 8px; cursor: pointer; }
+    ul { padding-left: 18px; margin: 8px 0 0; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <h1>ওইউ সোশ্যাল অ্যান্ড কমিউনিটি</h1>
+    <div class="box">
+      <input id="friendInput" placeholder="বন্ধুর নাম লিখো" />
+      <button onclick="addFriend()">Add Friend</button>
+      <ul id="friendList"></ul>
+    </div>
+    <div class="box">
+      <input id="msgInput" placeholder="মেসেজ লেখো" />
+      <button onclick="sendMsg()">পাঠাও</button>
+      <ul id="msgList"></ul>
+    </div>
+  </div>
+  <script>
+    function addFriend() {
+      const el = document.getElementById("friendInput");
+      if (!el.value.trim()) return;
+      const li = document.createElement("li");
+      li.textContent = el.value.trim();
+      document.getElementById("friendList").prepend(li);
+      el.value = "";
+    }
+    function sendMsg() {
+      const el = document.getElementById("msgInput");
+      if (!el.value.trim()) return;
+      const li = document.createElement("li");
+      li.textContent = el.value.trim();
+      document.getElementById("msgList").prepend(li);
+      el.value = "";
+    }
+  </script>
+</body>
+</html>
